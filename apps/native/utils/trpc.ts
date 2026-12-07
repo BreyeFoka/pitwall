@@ -8,14 +8,14 @@ import { ENV } from "../src/env";
 export const queryClient = new QueryClient();
 
 const trpcClient = createTRPCClient<AppRouter>({
-  links: [
-    httpBatchLink({
-      url: `${ENV.EXPO_PUBLIC_SERVER_URL}/trpc`,
-    }),
-  ],
+	links: [
+		httpBatchLink({
+			url: `${ENV.EXPO_PUBLIC_SERVER_URL}/trpc`,
+		}),
+	],
 });
 
 export const trpc = createTRPCOptionsProxy<AppRouter>({
-  client: trpcClient,
-  queryClient,
+	client: trpcClient,
+	queryClient,
 });

@@ -61,3 +61,6 @@ dev-dist
 
 !.env.schema
 /src/env.ts
+
+# downloaded car model sources (scripts/fetch-models.mjs)
+/.model-src/

@@ -1,6 +1,6 @@
 {
-  "extends": "@pitwall/config/tsconfig.base.json",
-  "compilerOptions": {
-    "noEmit": true
-  }
+	"extends": "@pitwall/config/tsconfig.base.json",
+	"compilerOptions": {
+		"noEmit": true
+	}
 }

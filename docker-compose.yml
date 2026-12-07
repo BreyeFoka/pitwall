@@ -51,6 +51,7 @@ services:
         required: false
     environment:
       CORS_ORIGIN: http://localhost:3001
+      TELEMETRY_ENGINE_URL: http://engine:8000
     healthcheck:
       test:
         [
@@ -64,6 +65,23 @@ services:
       retries: 5
       start_period: 10s
     restart: unless-stopped
+
+  engine:
+    build:
+      context: services/telemetry
+    init: true
+    ports:
+      - "8000:8000"
+    environment:
+      # optional: an F1 account lets the engine use FastF1 timing instead of OpenF1
+      F1_USERNAME: ${F1_USERNAME:-}
+      F1_PASSWORD: ${F1_PASSWORD:-}
+    volumes:
+      - fastf1-cache:/cache
+    restart: unless-stopped
+
+volumes:
+  fastf1-cache:
 
 # BuildKit makes these available only while install/build commands run.
 secrets:
