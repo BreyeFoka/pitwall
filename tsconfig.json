@@ -1,0 +1,3 @@
+{
+  "extends": "@pitwall/config/tsconfig.base.json"
+}
