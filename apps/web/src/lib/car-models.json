@@ -1,0 +1,61 @@
+{
+	"$comment": "2026 cars, one per team. All by Dave Love (Sketchfab @Tyler_Dave), CC BY 4.0: the credit must stay visible wherever a model is shown. `team` is a case-insensitive regex matched against OpenF1/Jolpica team names. Build with `pnpm -F web model:fetch` (needs SKETCHFAB_API_TOKEN) or `pnpm -F web model:optimize <file.zip|glb> <id>`. Not listed: the series' 'Haas VF-26' upload (1f41e03886724bc6acd16c92402989bc) is the Williams FW48 file again (same mesh, Williams livery), so Haas uses the stand-in until a real VF-26 model exists.",
+	"author": {
+		"name": "Dave Love",
+		"url": "https://sketchfab.com/Tyler_Dave"
+	},
+	"license": {
+		"name": "CC BY 4.0",
+		"url": "https://creativecommons.org/licenses/by/4.0/"
+	},
+	"models": [
+		{
+			"id": "rb22",
+			"name": "Red Bull RB22",
+			"team": "^red bull",
+			"uid": "0a3d24a58e0549d591a5a48c22eec383"
+		},
+		{
+			"id": "sf26",
+			"name": "Ferrari SF-26",
+			"team": "ferrari",
+			"uid": "e5ca6cecdc42449283f4bed27360f2a7"
+		},
+		{
+			"id": "w17",
+			"name": "Mercedes W17",
+			"team": "mercedes",
+			"uid": "b806f1e70aa343219e7158169549b97b"
+		},
+		{
+			"id": "mcl40",
+			"name": "McLaren MCL40",
+			"team": "mclaren",
+			"uid": "96214ad5624f42a0861f77008f8d29e7"
+		},
+		{
+			"id": "amr26",
+			"name": "Aston Martin AMR26",
+			"team": "aston",
+			"uid": "a50d1c7bc086455c9412470d93fc3fc7"
+		},
+		{
+			"id": "r26",
+			"name": "Audi R26",
+			"team": "audi|sauber",
+			"uid": "32bf228264b047669b100b0f1b8769ac"
+		},
+		{
+			"id": "mac26",
+			"name": "Cadillac MAC-26",
+			"team": "cadillac",
+			"uid": "95bcd37aa7c649779efc33b90b6c023e"
+		},
+		{
+			"id": "fw48",
+			"name": "Williams FW48",
+			"team": "williams",
+			"uid": "4efa51e6d64a4192a83418f1b715c671"
+		}
+	]
+}
