@@ -25,7 +25,8 @@
 		"postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./apps/native/ && varlock codegen --path ./packages/db/",
 		"check": "biome check --write .",
 		"dev:engine": "cd services/telemetry && (test -d .venv || python3 -m venv .venv) && .venv/bin/pip install -q -r requirements.txt && .venv/bin/uvicorn app.main:app --reload --port 8000",
-		"dev:all": "concurrently -n api,web,engine -c blue,magenta,yellow \"pnpm dev:server\" \"pnpm dev:web\" \"pnpm dev:engine\""
+		"dev:all": "concurrently -n api,web,engine -c blue,magenta,yellow \"pnpm dev:server\" \"pnpm dev:web\" \"pnpm dev:engine\"",
+		"test": "turbo run test"
 	},
 	"dependencies": {
 		"zod": "catalog:"
