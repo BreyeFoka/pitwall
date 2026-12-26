@@ -40,7 +40,7 @@ SKETCHFAB_API_TOKEN=... pnpm -F web model:fetch        # every car not built yet
 pnpm -F web model:optimize ~/Downloads/<model>.zip <id> # or one you downloaded by hand
 ```
 
-Each car is turned into `public/models/<id>.glb` (garage, full detail) and `<id>-lod.glb` (replay, ~50k triangles), rotated nose-first and checked for real-world size.
+Each car is turned into `public/models/<id>.glb` (garage, full detail) and `<id>-lod.glb` (replay, ~15% of the triangles), rotated nose-first and checked for real-world size.
 
 ## Architecture
 
@@ -115,26 +115,18 @@ docker compose up --build
 
 This runs `web`, `server` and `engine`. Pass `F1_USERNAME`/`F1_PASSWORD` through the environment if you have an F1 account.
 
-## 3D car models
+### How a car model is prepared
 
-The garage and the 3D replay use a real car model: a 2026 Red Bull RB22. Red Bull shows in its own livery. Every other team shows on the same chassis in its team colour, with the Red Bull decals hidden. If the model can't load, the procedural car is shown instead.
+`model:fetch` and `model:optimize` both run `apps/web/scripts/lib/optimize.mjs`, which writes two files to `apps/web/public/models/`:
 
-Models are prepared from any downloaded `.glb` with:
+| File           | Used by | Contents                                                              |
+| -------------- | ------- | --------------------------------------------------------------------- |
+| `<id>.glb`     | garage  | full detail, 2048 px WebP textures                                    |
+| `<id>-lod.glb` | replay  | ~15% of the triangles, small parts dropped, 512 px textures, no normal maps |
 
-```bash
-pnpm -F web model:optimize <source.glb> rb22
-```
+Both use Meshopt compression and are normalised to the same convention: nose along +X, wheels on the ground, metres. The nose is found from the geometry (the rear wing is the tallest part), so a new model needs no per-file settings.
 
-This writes two files to `apps/web/public/models/`:
-
-| File           | Used by | Contents                                                      |
-| -------------- | ------- | ------------------------------------------------------------- |
-| `rb22.glb`     | garage  | full detail, 2048 px WebP textures                            |
-| `rb22-lod.glb` | replay  | ~15% of the triangles, cockpit parts dropped, 512 px textures |
-
-Both files use Meshopt compression, and the model is turned so its nose points along +X and its wheels sit on the ground. To add another model, give it orientation and transparency settings in `MODELS` in `apps/web/scripts/optimize-model.mjs`.
-
-> The RB22 model carries Red Bull and sponsor trademarks, and it came without a licence file. Check its source's licence before publishing Pitwall publicly.
+> CC BY 4.0 covers the model files, not the team and sponsor trademarks painted on them.
 
 ## Checks
 
